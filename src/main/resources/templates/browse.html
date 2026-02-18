@@ -1,44 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Browse - JavaMatch</title>
-    <link rel="stylesheet" th:href="@{/app.css}" href="/app.css">
-</head>
-<body>
-<div th:replace="~{fragments/nav :: nav}"></div>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Browse - JavaMatch</title>
+        <link rel="stylesheet" th:href="@{/app.css}" href="/app.css" />
+    </head>
+    <body>
+        <div th:replace="~{fragments/nav :: nav}"></div>
 
-<main class="container">
-    <section class="card">
-        <h1>Browse</h1>
-        <p th:if="${activeSkill != null}">Filtered by skill: <strong th:text="${activeSkill}"></strong></p>
-
-        <div class="grid" th:if="${!#lists.isEmpty(cards)}">
-            <article class="card" th:each="card : ${cards}">
-                <h2 th:text="${card.displayName}">Name</h2>
-                <p class="card-meta">
-                    <span th:text="${card.claimedLevel}">LEVEL</span>
-                    <span>·</span>
-                    <span th:text="${card.experienceYears + ' years'}">0 years</span>
-                </p>
-                <p>
-                    <strong>City:</strong>
-                    <span th:text="${#strings.isEmpty(card.city) ? '-' : card.city}">-</span>
-                </p>
-                <div>
-                    <strong>Interests:</strong>
-                    <span th:if="${#sets.isEmpty(card.interests)}">-</span>
-                    <span class="tag" th:each="skill : ${card.interests}" th:text="${skill}">SKILL</span>
+        <main class="container">
+            <section class="card">
+                <h1>Browse</h1>
+                <div class="hint-lock" th:if="${!seniorUnlocked}">
+                    Senior profiles are locked. Solve more tasks to unlock.
+                    <strong th:text="${'Your score: ' + myScore + ' / 25'}"
+                        >Your score: 0 / 25</strong
+                    >
+                    <div class="progress-wrap">
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                th:style="|width: ${progressPercent}%;|"
+                                style="width: 0%"
+                            ></div>
+                        </div>
+                        <div
+                            class="progress-label"
+                            th:text="${progressPercent + '% unlocked'}"
+                        >
+                            0% unlocked
+                        </div>
+                    </div>
                 </div>
-                <p class="actions">
-                    <a th:href="@{/profiles/{userId}(userId=${card.userId})}">View</a>
+                <p th:if="${activeSkill != null}">
+                    Filtered by skill:
+                    <strong th:text="${activeSkill}"></strong>
                 </p>
-            </article>
-        </div>
 
-        <p th:if="${#lists.isEmpty(cards)}">No profiles found.</p>
-    </section>
-</main>
-</body>
+                <div class="grid" th:if="${!#lists.isEmpty(cards)}">
+                    <article class="card" th:each="card : ${cards}">
+                        <h2 th:text="${card.displayName}">Name</h2>
+                        <p class="card-meta">
+                            <span class="badge" th:text="${card.claimedLevel}"
+                                >LEVEL</span
+                            >
+                            <span>·</span>
+                            <span th:text="${card.experienceYears + ' years'}"
+                                >0 years</span
+                            >
+                        </p>
+                        <p>
+                            <strong>City:</strong>
+                            <span
+                                th:text="${#strings.isEmpty(card.city) ? '-' : card.city}"
+                                >-</span
+                            >
+                        </p>
+                        <div>
+                            <strong>Interests:</strong>
+                            <span th:if="${#sets.isEmpty(card.interests)}"
+                                >-</span
+                            >
+                            <span
+                                class="tag"
+                                th:each="skill : ${card.interests}"
+                                th:text="${skill}"
+                                >SKILL</span
+                            >
+                        </div>
+                        <p class="actions">
+                            <a
+                                th:href="@{/profiles/{userId}(userId=${card.userId})}"
+                                >View</a
+                            >
+                        </p>
+                    </article>
+                </div>
+
+                <p th:if="${#lists.isEmpty(cards)}">No profiles found.</p>
+            </section>
+        </main>
+    </body>
 </html>

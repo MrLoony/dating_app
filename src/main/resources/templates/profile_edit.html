@@ -11,6 +11,27 @@
 
         <main class="container">
             <section class="card">
+                <h2>My Skills</h2>
+                <div class="skill-grid">
+                    <div
+                        class="skill-row"
+                        th:each="skill : ${skills}"
+                        th:with="points=${myVector.points.getOrDefault(skill, 0)}"
+                    >
+                        <div class="skill-name" th:text="${skill}">STREAMS</div>
+                        <div class="skill-bar">
+                            <div
+                                class="skill-fill"
+                                th:style="|width: ${points}%;|"
+                                style="width: 0%"
+                            ></div>
+                        </div>
+                        <div class="skill-value" th:text="${points}">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
                 <h1>Edit Profile</h1>
 
                 <p

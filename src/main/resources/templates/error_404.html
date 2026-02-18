@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Found - JavaMatch</title>
+    <link rel="stylesheet" th:href="@{/app.css}" href="/app.css">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<main class="container">
+    <section class="card">
+        <h1 th:text="${title}">Not Found</h1>
+        <p th:text="${message}">Requested resource was not found.</p>
+        <p>
+            <strong>Path:</strong>
+            <span th:text="${path}">/unknown</span>
+        </p>
+        <p class="actions"><a th:href="@{/}">Back to Home</a></p>
+    </section>
+</main>
+</body>
+</html>
