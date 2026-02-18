@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Edit Profile - JavaMatch</title>
+        <link rel="stylesheet" th:href="@{/app.css}" href="/app.css" />
+    </head>
+    <body>
+        <div th:replace="~{fragments/nav :: nav}"></div>
+
+        <main class="container">
+            <section class="card">
+                <h1>Edit Profile</h1>
+
+                <p
+                    class="saved"
+                    th:if="${param.saved != null and !#lists.isEmpty(param.saved) and param.saved[0] == '1'}"
+                >
+                    Saved.
+                </p>
+
+                <form
+                    th:action="@{/profile/edit}"
+                    th:object="${profileForm}"
+                    method="post"
+                    class="form-grid"
+                >
+                    <div
+                        class="field-error"
+                        th:if="${#fields.hasGlobalErrors()}"
+                    >
+                        <p
+                            th:each="err : ${#fields.globalErrors()}"
+                            th:text="${err}"
+                        ></p>
+                    </div>
+
+                    <label for="displayName">Display Name</label>
+                    <input
+                        id="displayName"
+                        type="text"
+                        th:field="*{displayName}"
+                    />
+                    <p
+                        class="field-error"
+                        th:if="${#fields.hasErrors('displayName')}"
+                        th:errors="*{displayName}"
+                    ></p>
+
+                    <label for="city">City</label>
+                    <input id="city" type="text" th:field="*{city}" />
+                    <p
+                        class="field-error"
+                        th:if="${#fields.hasErrors('city')}"
+                        th:errors="*{city}"
+                    ></p>
+
+                    <label for="timezone">Timezone</label>
+                    <input id="timezone" type="text" th:field="*{timezone}" />
+                    <p
+                        class="field-error"
+                        th:if="${#fields.hasErrors('timezone')}"
+                        th:errors="*{timezone}"
+                    ></p>
+
+                    <label for="bio">Bio</label>
+                    <textarea id="bio" th:field="*{bio}" rows="4"></textarea>
+                    <p
+                        class="field-error"
+                        th:if="${#fields.hasErrors('bio')}"
+                        th:errors="*{bio}"
+                    ></p>
+
+                    <label for="experienceYears">Experience Years</label>
+                    <input
+                        id="experienceYears"
+                        type="number"
+                        min="0"
+                        max="50"
+                        th:field="*{experienceYears}"
+                    />
+                    <p
+                        class="field-error"
+                        th:if="${#fields.hasErrors('experienceYears')}"
+                        th:errors="*{experienceYears}"
+                    ></p>
+
+                    <label for="claimedLevel">Claimed Level</label>
+                    <select id="claimedLevel" th:field="*{claimedLevel}">
+                        <option
+                            th:each="level : ${levels}"
+                            th:value="${level}"
+                            th:text="${level}"
+                        ></option>
+                    </select>
+                    <p
+                        class="field-error"
+                        th:if="${#fields.hasErrors('claimedLevel')}"
+                        th:errors="*{claimedLevel}"
+                    ></p>
+
+                    <fieldset class="interest-box">
+                        <legend>Interests</legend>
+                        <label class="checkbox" th:each="skill : ${skills}">
+                            <input
+                                type="checkbox"
+                                th:field="*{interests}"
+                                th:value="${skill}"
+                            />
+                            <span th:text="${skill}"></span>
+                        </label>
+                    </fieldset>
+
+                    <button type="submit">Save Profile</button>
+                </form>
+            </section>
+        </main>
+    </body>
+</html>

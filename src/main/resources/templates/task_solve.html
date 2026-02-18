@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solve Task - JavaMatch</title>
+    <link rel="stylesheet" th:href="@{/app.css}" href="/app.css">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<main class="container">
+    <section class="card">
+        <h1 th:text="${task.title}">Task</h1>
+        <p class="card-meta">
+            <strong th:text="${task.skill}">SKILL</strong>
+            <span>·</span>
+            <span th:text="${task.difficulty}">DIFFICULTY</span>
+        </p>
+        <p th:text="${task.statement}">Statement</p>
+
+        <form th:action="@{/tasks/{id}(id=${task.id})}" th:object="${taskAnswerForm}" method="post" class="form-grid">
+            <label for="submittedAnswer">Your Answer</label>
+            <textarea id="submittedAnswer" th:field="*{submittedAnswer}" rows="3"></textarea>
+            <p class="field-error" th:if="${#fields.hasErrors('submittedAnswer')}" th:errors="*{submittedAnswer}"></p>
+            <button type="submit">Submit</button>
+        </form>
+
+        <div class="result-box" th:if="${result != null}" th:classappend="${result.correct ? 'result-ok' : 'result-bad'}">
+            <h2>Result</h2>
+            <p><strong>Correct:</strong> <span th:text="${result.correct ? 'Yes' : 'No'}">No</span></p>
+            <p><strong>Score Delta:</strong> <span th:text="${result.scoreDelta}">0</span></p>
+            <p><strong>Expected Answer:</strong> <span th:text="${result.expectedAnswer}">answer</span></p>
+            <p><strong>Your Normalized Answer:</strong> <span th:text="${result.normalizedAnswer}">answer</span></p>
+            <p><strong>Submitted At:</strong> <span th:text="${#temporals.format(result.submittedAt, 'yyyy-MM-dd HH:mm:ss')}">time</span></p>
+        </div>
+
+        <p class="actions"><a th:href="@{/tasks}">Back to tasks</a></p>
+    </section>
+</main>
+</body>
+</html>

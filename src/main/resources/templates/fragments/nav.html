@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="nav" class="nav">
+    <div class="container nav-inner">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/profile/edit}">Profile</a>
+        <a th:href="@{/browse}">Browse</a>
+        <a th:href="@{/tasks}">Tasks</a>
+        <a th:href="@{/matches}">Matches</a>
+    </div>
+</nav>
+</body>
+</html>

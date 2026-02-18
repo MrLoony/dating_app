@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - JavaMatch</title>
+    <link rel="stylesheet" th:href="@{/app.css}" href="/app.css">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<main class="container">
+    <section class="card">
+        <h1 th:text="${profile.displayName}">Profile</h1>
+        <p class="card-meta">
+            <span th:text="${profile.claimedLevel}">LEVEL</span>
+            <span>·</span>
+            <span th:text="${profile.experienceYears + ' years'}">0 years</span>
+        </p>
+
+        <p>
+            <strong>City:</strong>
+            <span th:text="${#strings.isEmpty(profile.city) ? '-' : profile.city}">-</span>
+        </p>
+        <p>
+            <strong>Timezone:</strong>
+            <span th:text="${#strings.isEmpty(profile.timezone) ? '-' : profile.timezone}">-</span>
+        </p>
+        <p>
+            <strong>Bio:</strong>
+            <span th:text="${#strings.isEmpty(profile.bio) ? '—' : profile.bio}">—</span>
+        </p>
+        <div>
+            <strong>Interests:</strong>
+            <span th:if="${#sets.isEmpty(profile.interests)}">-</span>
+            <span class="tag" th:each="skill : ${profile.interests}" th:text="${skill}">SKILL</span>
+        </div>
+
+        <p class="actions">
+            <a th:href="@{/browse}">Back to browse</a>
+        </p>
+    </section>
+</main>
+</body>
+</html>

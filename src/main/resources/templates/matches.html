@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matches - JavaMatch</title>
+    <link rel="stylesheet" th:href="@{/app.css}" href="/app.css">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<main class="container">
+    <section class="card">
+        <h1>Matches</h1>
+        <p>Matching is based on solved Java tasks.</p>
+
+        <p th:if="${#lists.isEmpty(matches)}">No matches yet. Solve some tasks first.</p>
+
+        <div class="grid" th:if="${!#lists.isEmpty(matches)}">
+            <article class="card" th:each="match : ${matches}">
+                <h2>
+                    <a th:href="@{/profiles/{userId}(userId=${match.userId})}" th:text="${match.displayName}">Profile</a>
+                </h2>
+                <p>
+                    Score:
+                    <span class="score-badge" th:text="${match.score + '/100'}">0/100</span>
+                </p>
+                <p th:if="${#sets.isEmpty(match.topCommonSkills)}">Solve tasks to improve matching accuracy.</p>
+                <p th:if="${!#sets.isEmpty(match.topCommonSkills)}">
+                    Common:
+                    <span th:text="${#strings.listJoin(match.topCommonSkills, ', ')}">STREAMS, COLLECTIONS</span>
+                </p>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>
